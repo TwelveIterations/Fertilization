@@ -4,7 +4,9 @@ import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.core.BalmRegistrars;
 import net.blay09.mods.balm.platform.event.callback.BlockCallback;
 import net.blay09.mods.fertilization.block.ModBlocks;
+import net.blay09.mods.fertilization.item.BoneMealDispenseBehavior;
 import net.blay09.mods.fertilization.item.ModItems;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 
 public class Fertilization {
@@ -14,6 +16,7 @@ public class Fertilization {
     public static void initialize(BalmRegistrars registrars) {
         FertilizationConfig.initialize();
 
+        registrars.registrar(Registries.DISPENSE_BEHAVIOR_TYPE).register("bone_meal", _ -> BoneMealDispenseBehavior.MAP_CODEC);
         registrars.blocks(ModBlocks::initialize);
         registrars.items(ModItems::initialize);
         registrars.creativeModeTabs(ModItems::initialize);

@@ -19,8 +19,7 @@ import org.jspecify.annotations.Nullable;
 public class CompressedBoneMealItem extends Item {
 
     public CompressedBoneMealItem(Properties properties) {
-        super(properties);
-        ModItems.registerBoneMealDispenseBehaviour(this);
+        super(properties.dispensed(BoneMealDispenseBehavior.KEY));
     }
 
     @Override

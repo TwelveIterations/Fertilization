@@ -15,7 +15,6 @@ public class ExtremelyCompressedBoneMealItem extends CompressedBoneMealItem {
 
     public ExtremelyCompressedBoneMealItem(Properties properties) {
         super(properties);
-        ModItems.registerBoneMealDispenseBehaviour(this);
     }
 
     @Override

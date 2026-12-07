@@ -29,7 +29,7 @@ public class ModWorldGen {
     private static void registerFancyTree(Block sapling, String name) {
         final var fancyTree = ResourceKey.create(Registries.FEATURE, id("fancy_" + name));
         final var fancyTreeBees = ResourceKey.create(Registries.FEATURE, id("fancy_" + name + "_bees"));
-        treeGrowers.put(sapling, new TreeGrower(name, WeightedList.of(), WeightedList.of(fancyTree), WeightedList.of(fancyTreeBees), fancyTree));
+        treeGrowers.put(sapling, new TreeGrower(WeightedList.of(), WeightedList.of(fancyTree), WeightedList.of(fancyTreeBees), fancyTree));
     }
 
     @Nullable

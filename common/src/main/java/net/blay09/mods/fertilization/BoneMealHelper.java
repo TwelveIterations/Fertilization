@@ -72,7 +72,7 @@ public class BoneMealHelper {
             return false;
         }
 
-        List<ItemStack> drops = level instanceof ServerLevel ? Block.getDrops(state, (ServerLevel) level, pos, null) : Collections.emptyList();
+        List<ItemStack> drops = level instanceof ServerLevel ? Block.getDrops(state, (ServerLevel) level, pos, null, player, ItemStack.EMPTY) : Collections.emptyList();
 
         Item seedItem = getSeedFromCrop(state);
         if (seedItem == null) {

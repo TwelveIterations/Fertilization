@@ -4,8 +4,6 @@ import net.blay09.mods.fertilization.BoneMealHelper;
 import net.blay09.mods.fertilization.FertilizationConfig;
 import net.blay09.mods.fertilization.FlowerDuplication;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -20,7 +18,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -32,29 +29,7 @@ import java.util.List;
 public class FloristsBoneMealItem extends Item {
 
     public FloristsBoneMealItem(Properties properties) {
-        super(properties);
-
-        DispenserBlock.registerBehavior(this, new OptionalDispenseItemBehavior() {
-            @Override
-            protected ItemStack execute(BlockSource source, ItemStack itemStack) {
-                this.setSuccess(true);
-                Level level = source.level();
-                BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-                BlockState state = level.getBlockState(pos);
-
-                // When facing air, target the block below instead to spawn flowers nearby
-                if (state.isAir()) {
-                    pos = pos.below();
-                    state = level.getBlockState(pos);
-                }
-
-                if (!applyBoneMeal(level, pos, state, itemStack, null)) {
-                    this.setSuccess(false);
-                }
-
-                return itemStack;
-            }
-        });
+        super(properties.dispensed(BoneMealDispenseBehavior.KEY));
     }
 
     @Override
